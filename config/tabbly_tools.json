@@ -1,0 +1,119 @@
+{
+  "tools": [
+    {
+      "name": "check_availability",
+      "description": "Check Mansa Infotech consultant calendar availability for a requested date, time, and time zone.",
+      "endpoint": "/api/tools/check_availability",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "full_name",
+          "email",
+          "phone",
+          "preferred_date",
+          "preferred_time",
+          "time_zone",
+          "service_interest"
+        ],
+        "properties": {
+          "full_name": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "phone": { "type": "string" },
+          "preferred_date": { "type": "string", "description": "Date in natural language or ISO format as captured from caller" },
+          "preferred_time": { "type": "string", "description": "Time in natural language or HH:mm format" },
+          "time_zone": { "type": "string", "description": "IANA time zone like Asia/Kolkata" },
+          "service_interest": { "type": "string", "description": "Requested IT service" },
+          "budget_range": { "type": "string" },
+          "timeline": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "book_consultation",
+      "description": "Create a confirmed consultation event in the connected calendar for a chosen slot.",
+      "endpoint": "/api/tools/book_consultation",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "full_name",
+          "email",
+          "phone",
+          "preferred_date",
+          "preferred_time",
+          "time_zone",
+          "service_interest",
+          "slot_start",
+          "slot_end"
+        ],
+        "properties": {
+          "full_name": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "phone": { "type": "string" },
+          "preferred_date": { "type": "string" },
+          "preferred_time": { "type": "string" },
+          "time_zone": { "type": "string" },
+          "service_interest": { "type": "string" },
+          "budget_range": { "type": "string" },
+          "timeline": { "type": "string" },
+          "slot_start": { "type": "string", "description": "Start of confirmed slot in ISO 8601 format" },
+          "slot_end": { "type": "string", "description": "End of confirmed slot in ISO 8601 format" }
+        }
+      }
+    },
+    {
+      "name": "send_confirmation_email",
+      "description": "Send a confirmation email to the caller with booking details.",
+      "endpoint": "/api/tools/send_confirmation_email",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "parameters": {
+        "type": "object",
+        "required": ["to", "subject", "body"],
+        "properties": {
+          "to": { "type": "string", "format": "email" },
+          "subject": { "type": "string" },
+          "body": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "store_lead_data",
+      "description": "Persist structured lead and booking data into the Mansa Infotech CRM datastore.",
+      "endpoint": "/api/tools/store_lead_data",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "parameters": {
+        "type": "object",
+        "required": ["full_name"],
+        "properties": {
+          "full_name": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "phone": { "type": "string" },
+          "service_interest": { "type": "string" },
+          "budget_range": { "type": "string" },
+          "timeline": { "type": "string" },
+          "booking_status": {
+            "type": "string",
+            "enum": ["booked", "pending", "declined", "not_interested"]
+          },
+          "transcript": { "type": "string" },
+          "call_id": { "type": "string" },
+          "recording_url": { "type": "string" }
+        }
+      }
+    }
+  ]
+}
+
